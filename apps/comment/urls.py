@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
-from django.conf.urls import url
-from .views import AddcommentView
+from django.urls import re_path
+from .views import add_comment_view
+
+app_name = 'comment'
 
 urlpatterns = [
-    url(r'^add/$', AddcommentView, name='add_comment'),
+    re_path(r'^add/$', add_comment_view, name='add_comment'),
 ]

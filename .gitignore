@@ -56,6 +56,8 @@ coverage.xml
 local_settings.py
 db.sqlite3
 
+whoosh_index/
+
 # Flask stuff:
 instance/
 .webassets-cache
@@ -103,6 +105,16 @@ venv.bak/
 # mypy
 .mypy_cache/
 
+# Docker 数据目录
+data/
+staticfiles/
+media/
+whoosh_index/
+
+# Docker 环境配置
+.env.production
+.env.development
+.env.local
 
 *.js linguist-language=Python
 

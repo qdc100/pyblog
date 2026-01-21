@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 from user.models import Ouser
 from rest_framework import serializers
-from storm.models import Article, Tag, Category
+from qdc.models import Article, Tag, Category
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -42,4 +42,3 @@ class ArticleSerializer(serializers.ModelSerializer):
         # fields = ('id', 'author', 'title', 'views', 'category', 'tags')
         # fields = '__all__'
         exclude = ('body',)
-

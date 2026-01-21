@@ -1,0 +1,22 @@
+{
+    "python.defaultInterpreterPath": "./venv/bin/python",
+    "python.linting.enabled": true,
+    "python.linting.pylintEnabled": false,
+    "python.linting.flake8Enabled": true,
+    "python.linting.flake8Args": [
+        "--max-line-length=120",
+        "--exclude=migrations,venv,staticfiles",
+        "--ignore=E501,F824,E714,E111,F841,E275,E722,E303"
+    ],
+    "python.formatting.provider": "black",
+    "python.analysis.typeCheckingMode": "basic",
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        "**/*.pyo": true,
+        ".git": true,
+        ".DS_Store": true,
+        "venv": true,
+        "*.egg-info": true
+    }
+}

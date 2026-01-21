@@ -1,6 +1,6 @@
 ﻿{% extends 'base.html' %}
 {% load blog_tags %}
-{% block title %}静觅丨赞助作者{% endblock title %}
+{% block title %}品味丨赞助作者{% endblock title %}
 
 {% block description %}
     <meta name="description" content="{% get_title category as bigcategory %}{{ bigcategory.description }}"/>
@@ -26,9 +26,6 @@
                             <div class="popover-content">
                                 <a href="#" class="sinaweibo fa fa-weibo" data-cmd="tsina" title="分享到新浪微博"></a>
                                 <a href="#" class="bds_qzone fa fa-star" data-cmd="qzone" title="分享到QQ空间"></a>
-                                <a href="#" class="tencentweibo fa fa-tencent-weibo" data-cmd="tqq" title="分享到腾讯微博"></a>
-                                <a href="#" class="qq fa fa-qq" data-cmd="sqq" title="分享到QQ好友"></a>
-                                <a href="#" class="bds_renren fa fa-renren" data-cmd="renren" title="分享到人人网"></a>
                                 <a href="#" class="bds_weixin fa fa-weixin" data-cmd="weixin" title="分享到微信"></a>
                                 <a href="#" class="bds_more fa fa-ellipsis-h" data-cmd="more"></a>
                             </div>
@@ -42,31 +39,6 @@
                 <p style="text-align: center;">
                     <h2 style="line-height: 30px;text-align: center;">如果您喜欢我的文章，感觉我的文章对您有帮助，不妨动动您的金手指给予小额赞助，予人玫瑰，手有余香，不胜感激。</h2>
                 </p>
-                <h2 style="text-align: center;">赞助方式一</h2>
-                <h3 style="text-align: center;">手机支付宝扫一扫</h3>
-                <p style="text-align: center;">
-                    <a href="">
-                        <img class="alignnone size-full wp-image-1100" src="{% static 'images/支付宝.jpg' %}" alt="1424922459123" width="270px" height="270px" style='width: 270px;'/>
-                    </a>
-                </p>
-                <h2 style="text-align: center;">赞助方式二</h2>
-                <br>
-                <h3 style="text-align: center;">网页支付宝</h3>
-                <p style="text-align: center;">
-                    <div style="width: 310px; margin: 10px auto 0px; background-color: #03cab1; color: #ffffff; height: 40px; border: none; font-family: 'Microsoft Yahei'; font-size: 16px;text-align:center;line-height:40px;">stormsha@foxmail.com</div>
-                </p>
-                <form action="https://shenghuo.alipay.com/send/payment/fill.htm" method="post" name="form1" accept-charset="gb2312" onSubmit="document.charset='gb2312';" style="margin-top: -100px;">
-                    <input name="optEmail" value="cqc@cuiqingcai.com" type="hidden"/>
-                    <input name="payAmount" type="hidden" value="10"/>
-                    <input name="title" type="hidden" value="博客赞助" />
-                    <input name="memo" type="hidden" value="" />
-                    <br><br><br><br>
-                    <div style="width:100%;text-align:center">
-                        <input type="submit"  style="width:100px;height:100px;margin:30px auto;background-color: #f58a87;color:#FCFCFC;text-align:center;border-radius:50%;line-height:90px;font-family:'Microsoft Yahei'" onmouseover="this.style.backgroundColor='rgb(252, 125, 121)'" onmouseout="this.style.backgroundColor='#F58A87'" href="https://shenghuo.alipay.com/send/payment/fill.htm" style="color:#fff;padding: 40px 15px;" value="点击赞助"/>
-                    </div>
-                </form>
-
-                <h2 style="text-align: center;">赞助方式三</h2>
                 <h3 style="text-align: center;">微信扫一扫</h3>
                 <div class="weixin">
                     <div class='accordion'>

@@ -9,7 +9,7 @@ class UserForm(forms.Form):
     email = forms.CharField(max_length=50)
 
 
-class loginForm(forms.Form):
+class LoginForm(forms.Form):
     username = forms.CharField(max_length=30)
     password = forms.CharField(max_length=50)
 

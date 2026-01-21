@@ -1,35 +1,29 @@
 """blog URL Configuration
 
 The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/1.11/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  url(r'^$', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  url(r'^$', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.conf.urls import url, include
-    2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
+    https://docs.djangoproject.com/en/5.1/topics/http/urls/
 """
 
-from django.conf.urls import url, include
+from django.urls import re_path, include
 from django.contrib import admin
-from django.conf.urls.static import static
 from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
-from storm.sitemaps import ArticleSitemap, CategorySitemap, TagSitemap
-from storm.feeds import AllArticleRssFeed
+from django.views.generic import TemplateView
 
 from rest_framework.routers import DefaultRouter
-from api import views as api_views
+
+# 网站地图
+from apps.qdc.sitemaps import ArticleSitemap, CategorySitemap, TagSitemap
+from apps.qdc.feeds import AllArticleRssFeed
+from apps.api import views as api_views
+
 if settings.API_FLAG:
     router = DefaultRouter()
-    router.register(r'users', api_views.UserListSet)
-    router.register(r'articles', api_views.ArticleListSet)
-    router.register(r'tags', api_views.TagListSet)
-    router.register(r'categorys', api_views.CategoryListSet)
+    router.register(r'users', api_views.UserListView)
+    router.register(r'articles', api_views.ArticleListView)
+    router.register(r'tags', api_views.TagListView)
+    router.register(r'categorys', api_views.CategoryListView)
 
 # 网站地图
 sitemaps = {
@@ -39,16 +33,17 @@ sitemaps = {
 }
 
 urlpatterns = [
-    url(r'^admin/', admin.site.urls),
+    re_path(r'^admin/', admin.site.urls),
     # 用户
-    url(r'^accounts/', include('user.urls', namespace='accounts')),
-    # storm
-    url('', include('storm.urls', namespace='blog')),  # blog
+    re_path(r'^accounts/', include('apps.user.urls', namespace='accounts')),
+    # qdc
+    re_path('', include('apps.qdc.urls', namespace='blog')),  # blog
     # 评论
-    url(r'^comment/', include('comment.urls', namespace='comment')),  # comment
-    url(r'^sitemap\.xml$', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),  # 网站地图
-    url(r'^feed/$', AllArticleRssFeed(), name='rss'),   # rss订阅
+    re_path(r'^comment/', include('apps.comment.urls', namespace='comment')),  # comment
+    re_path(r'^sitemap\.xml$', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),  # 网站地图
+    re_path(r'^feed/$', AllArticleRssFeed(), name='rss'),   # rss订阅
+    re_path(r'^robots\.txt$', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),  # robots.txt
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)  # 加入这个才能显示media文件
 
 if settings.API_FLAG:
-    urlpatterns.append(url(r'^api/v1/', include(router.urls, namespace='api')))    # restframework
+    urlpatterns.append(re_path(r'^api/v1/', include(router.urls)))    # restframework

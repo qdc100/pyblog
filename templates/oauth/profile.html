@@ -1,5 +1,5 @@
 {%extends 'account/base.html' %}
-{% load staticfiles %}
+{% load static %}
 {% load oauth_tags %}
 
 {% block title %}
@@ -18,11 +18,8 @@
                 <div class="card-body">
                     <ul class="list-group">
                         <li class="list-group-item text-center border-0" id="profile-avatar">
-{% get_user_data request.session.uid as user %}
                             {% if user %}
-
                             <img class="avatar" src="/media/{{ user.avatar }}" alt="{{user.username}}">
-
                         </li>
                         <li class="list-group-item ml-5 border-0">
                             <span class="font-weight-bold">用户名：</span>

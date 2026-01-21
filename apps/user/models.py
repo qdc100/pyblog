@@ -13,7 +13,8 @@ class Ouser(AbstractUser):
         upload_to='avatar/%Y/%m/%d',
         default='avatar/default.png',
         verbose_name='头像',
-        processors=[ResizeToFill(80, 80)]
+        processors=[ResizeToFill(80, 80)], # type: ignore
+
     )
 
     class Meta:
@@ -23,4 +24,3 @@ class Ouser(AbstractUser):
 
     def __str__(self):
         return self.username
-

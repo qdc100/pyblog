@@ -25,4 +25,3 @@ def get_tourist_data(uid):
         return user[0]
     else:
         return ''
-
