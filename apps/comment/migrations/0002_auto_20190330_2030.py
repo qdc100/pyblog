@@ -11,7 +11,7 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('qdc', '0001_initial'),
+        ('qdc100', '0001_initial'),
         ('comment', '0001_initial'),
     ]
 
@@ -19,7 +19,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='articlecomment',
             name='belong',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='article_comments', to='qdc.Article', verbose_name='所属文章'),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='article_comments', to='qdc100.Article', verbose_name='所属文章'),
         ),
         migrations.AddField(
             model_name='articlecomment',

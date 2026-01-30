@@ -14,8 +14,8 @@ from django.views.generic import TemplateView
 from rest_framework.routers import DefaultRouter
 
 # 网站地图
-from apps.qdc.sitemaps import ArticleSitemap, CategorySitemap, TagSitemap
-from apps.qdc.feeds import AllArticleRssFeed
+from apps.qdc100.sitemaps import ArticleSitemap, CategorySitemap, TagSitemap
+from apps.qdc100.feeds import AllArticleRssFeed
 from apps.api import views as api_views
 
 if settings.API_FLAG:
@@ -37,13 +37,16 @@ urlpatterns = [
     # 用户
     re_path(r'^accounts/', include('apps.user.urls', namespace='accounts')),
     # qdc
-    re_path('', include('apps.qdc.urls', namespace='blog')),  # blog
+    re_path('', include('apps.qdc100.urls', namespace='blog')),  # blog
     # 评论
     re_path(r'^comment/', include('apps.comment.urls', namespace='comment')),  # comment
     re_path(r'^sitemap\.xml$', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),  # 网站地图
     re_path(r'^feed/$', AllArticleRssFeed(), name='rss'),   # rss订阅
     re_path(r'^robots\.txt$', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),  # robots.txt
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)  # 加入这个才能显示media文件
+]
+
+# 在所有环境下提供媒体文件
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 if settings.API_FLAG:
     urlpatterns.append(re_path(r'^api/v1/', include(router.urls)))    # restframework

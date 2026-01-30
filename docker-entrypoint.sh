@@ -12,7 +12,7 @@ import os
 host = os.environ.get('DB_HOST', 'db')
 port = int(os.environ.get('DB_PORT', '3306'))
 user = 'root'
-password = os.environ.get('DB_ROOT_PASSWORD', '')
+password = os.environ.get('MYSQL_ROOT_PASSWORD', '')
 
 max_retries = 30
 retry_interval = 2
@@ -76,9 +76,12 @@ else:
 END
 fi
 
-# 重建搜索索引
-echo "Rebuilding search index..."
-python manage.py rebuild_index --noinput || echo "Search index rebuild skipped or failed"
+# 不在启动时重建索引（避免文件锁定问题）
+# 索引将在容器启动后延迟重建
+echo "Search index will be rebuilt in the background after startup..."
+
+# 启动索引重建的后台进程
+python manage.py rebuild_index --noinput > /tmp/index_rebuild.log 2>&1 &
 
 echo "Starting Gunicorn server..."
 exec gunicorn blog.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120 --access-logfile - --error-logfile -

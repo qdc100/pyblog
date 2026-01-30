@@ -16,7 +16,7 @@
 
 ```bash
 # 进入项目目录
-cd /home/qdc/Documents/pyBlog
+cd /home/qdc/Documents/pyblog
 
 # 停止旧容器
 docker-compose -f docker-compose.synology.yml down

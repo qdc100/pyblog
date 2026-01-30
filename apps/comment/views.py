@@ -1,4 +1,4 @@
-from qdc.models import Article
+from apps.qdc100.models import Article
 from .models import ArticleComment, CommentUser, AboutComment, MessageComment
 from django.conf import settings
 from django.http import JsonResponse
@@ -109,14 +109,35 @@ def add_comment_view(request):
 
         # 获取用什么，分登陆身份和游民身份
         request.session['nick'] = new_comment.author.nickname
-        request.session['tid'] = new_comment.author.id
+        request.session['tid'] = new_comment.author.id # type: ignore
 
-        # 返回JSON格式数据，避免XSS攻击
+        # 生成评论HTML
+        # 获取用户头像
+        if hasattr(new_comment.author, 'avatar') and new_comment.author.avatar:
+            avatar_url = new_comment.author.avatar.url
+        else:
+            avatar_url = '/media/avatar/default.png'
+
+        # 根据用户是否有网址决定是否显示链接
+        if new_comment.author.address and new_comment.author.address.strip():
+            author_display = f'<a href="{new_comment.author.address}" rel="external nofollow" class="url">{escape(new_comment.author.nickname)}</a>'
+        else:
+            author_display = f'<span class="c-author">{escape(new_comment.author.nickname)}</span>'
+
+        # 构建评论HTML
+        comment_html = f'''<li class="comment odd alt depth-1 comment-new" id="comment-{new_comment.id}">
+<div class="c-avatar"><img alt='' src='{avatar_url}' class='avatar avatar-54 photo' height='54' width='54' />
+<div class="c-main" id="div-comment-{new_comment.id}">{new_comment.content_to_markdown()}
+<div class="c-meta">{author_display}{new_comment.create_date.strftime('%Y-%m-%d %H:%M:%S')}
+<a rel='nofollow' class='comment-reply-link' href='#respond' onclick='return addComment.moveForm( "div-comment-{new_comment.id}", "{new_comment.id}", "respond", "{comment_post_id}" )' aria-label='回复给{escape(new_comment.author.nickname)}'>回复</a></div></div></div></li>'''
+        
+        # 返回JSON格式数据，包含完整的评论HTML
         return JsonResponse({
             'success': True,
             'content': escape(new_content),
             'author': escape(author),
-            'comment_id': new_comment.id
+            'comment_id': new_comment.id, # type: ignore
+            'html': comment_html  # 添加完整的评论HTML
         })
 
     return JsonResponse({'error': '参数错误'}, status=400)

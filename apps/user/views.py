@@ -36,13 +36,13 @@ def register_view(request):
             user = Ouser.objects.filter(username=username)
             Email = Ouser.objects.filter(email=email)
             pwd_length = len(password)
-            if pwd_length < 8 or pwd_length > 20:
+            if pwd_length < 4 or pwd_length > 20:
                 context['pwd_error'] = 'length'
                 return render(request, 'account/signup.html', context)
 
             user_length = len(username)
 
-            if user_length < 5 or user_length > 20:
+            if user_length < 3 or user_length > 20:
                 context['user_error'] = 'length'
                 return render(request, 'account/signup.html', context)
             if user:
@@ -61,7 +61,7 @@ def register_view(request):
 
             # 添加到session
             request.session['username'] = username
-            request.session['uid'] = user.id
+            request.session['uid'] = user.id  # type: ignore[attr-defined]
             request.session['nick'] = ''
 
             # 调用auth登录
@@ -101,7 +101,7 @@ def login_view(request):
                     # 比较成功，跳转index
                     auth.login(request, user)
                     request.session['username'] = username
-                    request.session['uid'] = user.id
+                    request.session['uid'] = user.id  # type: ignore[attr-defined]
                     request.session['nick'] = None
                     request.session['tid'] = None
                     response = HttpResponseRedirect(next_to)
@@ -163,3 +163,56 @@ def user_profile_view(request, username):
     from django.shortcuts import get_object_or_404
     user = get_object_or_404(Ouser, username=username)
     return render(request, 'oauth/profile.html', {'user': user})
+
+
+# 密码重置请求
+@csrf_exempt
+def password_reset_request_view(request):
+    context = {}
+    if request.method == 'POST':
+        from django.core.mail import send_mail
+        from django.conf import settings
+
+        username = request.POST.get('username', '')
+        email = request.POST.get('email', '')
+        contact = request.POST.get('contact', '')
+        reason = request.POST.get('reason', '')
+
+        context = {
+            'username': username,
+            'email': email,
+            'contact': contact,
+            'reason': reason
+        }
+
+        # 验证必填字段
+        if not username or not email:
+            context['message'] = '请填写用户名和注册邮箱'
+            return render(request, 'account/password_reset_request.html', context)
+
+        # 构建邮件内容
+        subject = '申请重置软件'
+        message = f"""
+用户名: {username}
+注册邮箱: {email}
+联系方式: {contact if contact else '未提供'}
+备注说明: {reason if reason else '无'}
+
+请留下联系方式，以便管理员与用户联系处理密码重置请求。
+"""
+        from_email = settings.DEFAULT_FROM_EMAIL
+        recipient_list = ['leyou@qq.com']
+
+        try:
+            send_mail(
+                subject,
+                message,
+                from_email,
+                recipient_list,
+                fail_silently=False
+            )
+            context['message'] = '申请已提交，我们将尽快与您联系！'
+        except Exception as e:
+            context['message'] = f'提交失败，请稍后重试。错误信息：{str(e)}'
+
+    return render(request, 'account/password_reset_request.html', context)

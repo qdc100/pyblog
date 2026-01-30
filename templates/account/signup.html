@@ -38,7 +38,7 @@
                                 <input type="text" name="username" value="{{ username }}" placeholder="用户名"  minlength="1" maxlength="150" class="textinput textInput form-control form-control-danger" required id="id_username" />
                                 <p id="error_1_id_username" class="help-block">
                                     <strong>{% if user_error == 'exit' %}已存在一位使用该名字的用户
-                                        {% elif user_error == 'length' %}用户名限制5~20个字符
+                                        {% elif user_error == 'length' %}用户名限制3~20个字符
                                         {% endif %}</strong>
                                 </p>
                             </div>
@@ -51,7 +51,7 @@
                                 <input type="password" name="password" value="{{ pwd }}" placeholder="密码" class="textinput textInput form-control form-control-danger" required id="id_password1" />
                                 <p id="error_1_id_password1" class="help-block">
                                     <strong>{% if pwd_error == 'nums' %}密码不能使用纯数字
-                                            {% elif pwd_error == 'length' %}密码限制8~20个字符
+                                            {% elif pwd_error == 'length' %}密码限制4~20个字符
                                             {% endif %}
                                     </strong>
                                 </p>

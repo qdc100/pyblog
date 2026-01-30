@@ -16,16 +16,14 @@
 {% endblock description %}
 
 {% block keywords %}
-<meta name="keywords" content="picoyun,{{ query }},全文搜索,django-haystack"/>
+<meta name="keywords" content="zxnas,{{ query }},全文搜索,django-haystack"/>
 {% endblock keywords %}
 
 {% block body %}
     <div class="content-wrap">
 	    <div class="content">
             <header class="archive-header">
-                <h1><i class="fa fa-folder-open"></i>  &nbsp;分类：{{ query }}
-                    <a title="订阅福利专区" target="_blank" href="{% url 'blog:category' resources '' %}"><i class="rss fa fa-rss"></i></a>
-                </h1>
+                <h1><i class="fa fa-folder-open"></i>  &nbsp;分类：{{ query }}</h1>
             </header>
             {% for article in search_list %}
             <article class="excerpt">
@@ -49,15 +47,15 @@
                 <!--摘要处显示部分文章内容结束-->
 
                 <p class="auth-span">
-                <span class="muted"><i class="fa fa-user"></i> <a href="/author/{{ article.object.author.username }}">{{ article.object.author }}</a></span>
+                <span class="muted"><i class="fa fa-user"></i> <a href="{% url 'blog:author' article.object.author.username %}">{{ article.object.author }}</a></span>
                 <span class="muted"><i class="fa fa-clock-o"></i> {{ article.object.create_date|date:'Y-m-d'}}</span>
                 <span class="muted"><i class="fa fa-eye"></i> {{ article.object.views }}浏览</span>
                 <span class="muted"><i class="fa fa-comments-o"></i>
-                    <a target="_blank" href="/article/{{ article.object.slug }}#comments">{% get_comment_count article.object.id  article.object.id%}评论</a>
+                    <a target="_blank" href="{% url 'blog:article' article.object.slug %}#comments">{% get_comment_count article.object.id  article.object.id%}评论</a>
                 </span>
-                <span class="muted"><a href="javascript:;" data-action="ding" data-id="455" id="Addlike" class="action">
+                <span class="muted"><a href="javascript:;" data-action="ding" data-id="{{ article.object.id }}" id="Addlike" class="action">
                     <i class="fa fa-heart-o"></i>
-                <span class="count">{{ article.object.love }}</span>喜欢</a></span></p>
+                <span class="count">{{ article.object.loves }}</span>喜欢</a></span></p>
             </article>
             {% empty %}
                     <div class="no-post">未搜索到相关内容！</div>

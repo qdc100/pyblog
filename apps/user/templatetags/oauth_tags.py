@@ -2,7 +2,7 @@
 
 from django import template
 from ..models import Ouser
-from comment.models import CommentUser
+from apps.comment.models import CommentUser
 
 register = template.Library()
 

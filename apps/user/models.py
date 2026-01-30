@@ -18,6 +18,7 @@ class Ouser(AbstractUser):
     )
 
     class Meta:
+        app_label = 'user'
         verbose_name = '用户'  # 定义网站管理后台表名
         verbose_name_plural = verbose_name
         ordering = ['-id']

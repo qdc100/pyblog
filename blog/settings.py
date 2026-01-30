@@ -70,9 +70,9 @@ INSTALLED_APPS = [
     'django.contrib.sites',
     'django.contrib.sitemaps',
     'django.contrib.humanize',  # 添加人性化过滤器
-    'qdc',    # 博客应用
-    'user',     # 自定义用户应用
-    'comment',  # 评论
+    'apps.qdc100',    # 博客应用
+    'apps.user',     # 自定义用户应用
+    'apps.comment',  # 评论
     'haystack',  # 全文搜索应用 这个要放在其他应用之前
     'rest_framework',   # API
 ]
@@ -103,7 +103,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
 
-                'qdc.context_processors.settings_info',  # 自定义上下文管理器
+                'qdc100.context_processors.settings_info',  # 自定义上下文管理器
             ],
         },
     },
@@ -199,14 +199,24 @@ WHITENOISE_MANIFEST_STRICT = False
 MEDIA_URL = "/media/"   # 媒体文件别名(相对路径) 和 绝对路径
 MEDIA_ROOT = BASE_DIR / 'media'
 
+# 在生产环境中使用 WhiteNoise 提供静态文件和媒体文件
+if not DEBUG:
+    WHITENOISE_ROOT = BASE_DIR / 'static'
+    WHITENOISE_ALLOW_ALL_ORIGINS = True
+    # 配置 WhiteNoise 服务媒体文件
+    WHITENOISE_SERVE_FILES_AT = [
+        (BASE_DIR / 'static', '/static/'),
+        (BASE_DIR / 'media', '/media/'),
+    ]
+
 # 统一分页设置
-BASE_PAGE_BY = 4
+BASE_PAGE_BY = 10
 BASE_ORPHANS = 5
 
 # 全文搜索应用配置
 HAYSTACK_CONNECTIONS = {
     'default': {
-        'ENGINE': 'qdc.whoosh_cn_backend.WhooshEngine',  # 选择语言解析器为自己更换的结巴分词
+        'ENGINE': 'qdc100.whoosh_cn_backend.WhooshEngine',  # 选择语言解析器为自己更换的结巴分词
         'PATH': str(BASE_DIR / 'whoosh_index'),  # 保存索引文件的地址，选择主目录下，这个会自动生成
     }
 }
@@ -216,9 +226,9 @@ HAYSTACK_SIGNAL_PROCESSOR = 'haystack.signals.RealtimeSignalProcessor'
 # 自定义用户model
 AUTH_USER_MODEL = 'user.Ouser'
 
-SITE_DESCRIPTION = "picoyun的个人网站，记录生活的瞬间，分享学习的心得，感悟生活。"
+SITE_DESCRIPTION = "zxnas的个人网站，记录生活的瞬间，分享学习的心得，感悟生活。"
 
-SITE_KEYWORDS = "picoyun,网络,IT,技术,博客"
+SITE_KEYWORDS = "zxnas,网络,IT,技术,博客"
 
 SITE_END_TITLE = "品味阅读器"
 
@@ -227,14 +237,30 @@ API_FLAG = True
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# CSRF trusted origins (required for production)
+# 邮件配置（用于密码重置等功能）
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.qq.com')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True').lower() in ('true', '1', 'yes')
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)
+
+# 开发环境可以使用控制台输出邮件（便于测试）
+if DEBUG and not EMAIL_HOST_USER:
+    EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# CSRF trusted origins (required for production and development)
 CSRF_TRUSTED_ORIGINS = []
-if not DEBUG:
-    for host in ALLOWED_HOSTS:
-        # 移除端口号，CSRF_TRUSTED_ORIGINS 不应该包含端口号
-        host_without_port = host.split(':')[0]
-        CSRF_TRUSTED_ORIGINS.append('http://' + host_without_port)
-        CSRF_TRUSTED_ORIGINS.append('https://' + host_without_port)
+for host in ALLOWED_HOSTS:
+    # 跳过 localhost 和 127.0.0.1（Django 默认信任这些）
+    if host not in ['localhost', '127.0.0.1']:
+        # 保留端口号，因为访问需要带端口
+        CSRF_TRUSTED_ORIGINS.append('http://' + host)
+        CSRF_TRUSTED_ORIGINS.append('https://' + host)
+
+# 信任反向代理的 X-Forwarded-Proto 头（用于群晖反向代理）
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # Security settings for production (disabled in development)
 # if not DEBUG:
@@ -247,3 +273,4 @@ if not DEBUG:
 #     SECURE_BROWSER_XSS_FILTER = True
 #     SECURE_CONTENT_TYPE_NOSNIFF = True
 #     X_FRAME_OPTIONS = 'DENY'
+

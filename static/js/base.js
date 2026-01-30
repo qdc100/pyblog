@@ -39,3 +39,45 @@ function TOC_FUN(A) {
 	})
 }
 $(TOC_FUN('.toc a,.to-com'));
+
+// 文章喜欢功能
+$(document).on('click', '[data-action="ding"]', function() {
+    var $this = $(this);
+    var articleId = $this.data('id');
+    var $loveCount = $this.find('.love-count');
+    
+    $.ajax({
+        type: 'POST',
+        url: '/qdc100/love/',
+        data: {
+            'um_id': articleId,
+            'csrfmiddlewaretoken': getCookie('csrftoken')
+        },
+        dataType: 'text',
+        success: function(response) {
+            if (response !== 'error') {
+                $loveCount.text(response);
+                $this.find('i').removeClass('fa-heart-o').addClass('fa-heart');
+            }
+        },
+        error: function() {
+            console.error('点赞失败');
+        }
+    });
+});
+
+// 获取CSRF token
+function getCookie(name) {
+    var cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        var cookies = document.cookie.split(';');
+        for (var i = 0; i < cookies.length; i++) {
+            var cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}

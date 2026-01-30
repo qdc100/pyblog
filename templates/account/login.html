@@ -32,7 +32,7 @@
 
     <input type="hidden" name="next" value="{{ next_to }}"/>
 
-    <a class="secondaryAction" href="{% url 'accounts:register' %}">忘记密码了？</a>
+    <a class="secondaryAction" href="{% url 'user:password_reset_request' %}">忘记密码了？</a>
 
     <button class="pull-right btn btn-info btn-sm rounded-0" type="submit">登录</button>
     <div class="login-title">

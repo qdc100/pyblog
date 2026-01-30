@@ -27,17 +27,13 @@ $(document).ready(function(){
 
 	$('#SOHU_MAIN .head-img-gw img').wait(function(){
 		var imgs = new Array();
-		imgs[0] = 'http://qiniu.cuiqingcai.com/wp-content/uploads/2015/05/20150525111154.jpg';
-		imgs[1] = 'http://qiniu.cuiqingcai.com/wp-content/uploads/2015/05/20150525111447.jpg';
-		imgs[2] = 'http://qiniu.cuiqingcai.com/wp-content/uploads/2015/05/20150525112058.jpg';
-		imgs[3] = 'http://qiniu.cuiqingcai.com/wp-content/uploads/2015/05/20150525112112.jpg';
-		imgs[4] = 'http://qiniu.cuiqingcai.com/wp-content/uploads/2015/05/20150525112129.jpg';
-		imgs[5] = 'http://qiniu.cuiqingcai.com/wp-content/uploads/2015/05/20150525112155.jpg';
-		
-			
+		// Removed external cuiqingcai qiniu cloud image links
+
 		$('.head-img-gw img[src*="avatar"]').each(function(){
-			var rand = Math.floor(Math.random()*imgs.length);
-			$(this).attr("src",imgs[rand]);
+			if (imgs.length > 0) {
+				var rand = Math.floor(Math.random()*imgs.length);
+				$(this).attr("src",imgs[rand]);
+			}
 		});
 	});
 	$('#SOHUCS #SOHU_MAIN .section-cbox-w .post-default-b').wait(function(){

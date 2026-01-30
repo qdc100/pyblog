@@ -1213,6 +1213,58 @@ function() {
                 }
             })
         })(jQuery);
+        
+        var g = {
+            smilies: {
+                "mrgreen": "mrgreen",
+                "razz": "razz",
+                "sad": "sad",
+                "smile": "smile",
+                "oops": "redface",
+                "grin": "biggrin",
+                "eek": "surprised",
+                "???": "confused",
+                "cool": "cool",
+                "lol": "lol",
+                "mad": "mad",
+                "twisted": "twisted",
+                "roll": "rolleyes",
+                "wink": "wink",
+                "idea": "idea",
+                "arrow": "arrow",
+                "neutral": "neutral",
+                "cry": "cry",
+                "?": "question",
+                "evil": "evil",
+                "shock": "eek",
+                "!": "exclaim"
+            },
+            emoji_map: {
+                "mrgreen": "😎",
+                "razz": "😜",
+                "sad": "😢",
+                "smile": "😄",
+                "oops": "😳",
+                "grin": "😃",
+                "eek": "😲",
+                "???": "😕",
+                "cool": "😎",
+                "lol": "😂",
+                "mad": "😠",
+                "twisted": "😈",
+                "roll": "🙄",
+                "wink": "😉",
+                "idea": "💡",
+                "arrow": "➡️",
+                "neutral": "😐",
+                "cry": "😭",
+                "?": "❓",
+                "evil": "😈",
+                "shock": "😱",
+                "!": "❗"
+            }
+        };
+        
         a.fn.postLike = function() {
             if (a(this).hasClass("actived")) {
                 return alert("已经点过赞啦！")
@@ -1278,20 +1330,21 @@ function() {
                     a("#commentform .comt-box").append('<div id="comment-smilies" class="hide"></div>');
                     var x = "";
                     for (key in g.smilies) {
-                        x += '<img data-simle="' + key + '" data-type="comment-smilie" src="' + _deel.url + "/img/smilies/icon_" + g.smilies[key] + '.gif">'
+                        x += '<span data-simle="' + key + '" data-type="comment-smilie" style="display:inline-block;width:28px;height:28px;line-height:28px;text-align:center;font-size:20px;cursor:pointer;border:1px solid #e8e8e8;margin:4px;">' + g.emoji_map[key] + '</span>'
                     }
                     a("#comment-smilies").html(x)
                 }
                 a("#comment-smilies").slideToggle(100);
                 break;
             case "comment-smilie":
-                u(A.attr("data-simle"));
+                var emojiChar = g.emoji_map[A.attr("data-simle")] || "";
+                u(emojiChar);
                 A.parent().slideUp(300);
                 break;
             case "switch-author":
                 a(".comt-comterinfo").slideToggle(300);
                 a("#author").focus();
-                break
+                break;
             }
         });
         var g = {
@@ -1318,6 +1371,30 @@ function() {
                 "evil": "evil",
                 "shock": "eek",
                 "!": "exclaim"
+            },
+            emoji_map: {
+                "mrgreen": "😎",
+                "razz": "😜",
+                "sad": "😢",
+                "smile": "😄",
+                "oops": "😳",
+                "grin": "😃",
+                "eek": "😲",
+                "???": "😕",
+                "cool": "😎",
+                "lol": "😂",
+                "mad": "😠",
+                "twisted": "😈",
+                "roll": "🙄",
+                "wink": "😉",
+                "idea": "💡",
+                "arrow": "➡️",
+                "neutral": "😐",
+                "cry": "😭",
+                "?": "❓",
+                "evil": "😈",
+                "shock": "😱",
+                "!": "❗"
             }
         };
         a(".commentlist .url").attr("target", "_blank");
@@ -1377,14 +1454,14 @@ function() {
                     });
 
 
-                    //获取seeion信息，判断用户是否登录
+                    //获取session信息，判断用户是否登录
                     var user_id = "<%=session.getAttribute('uid','')%>";
                     var nick = $('#author').val();
                     if (user_id != ''){     //如果用户处于登录状态，展示用户ID
                         $('#nick').html(nick);
                     }
                     else {                 //如果没有登录，证明是游民，游民可以换马甲
-                        $('#nick').html(nick + '&nbsp; <a class="switch-author" href="javascript:;" data-type="switch-author" style="font-size:12px;">换个身份</a>');
+                        $('#nick').html(nick + '&nbsp; <a class="switch-author" href="javascript:;" data-type="switch-author">换个身份</a>');
                     }
 
                     var y = addComment,
@@ -1398,32 +1475,40 @@ function() {
                         $comments.text($comments.text().replace(n, n + 1))
                     }
 
-                    new_htm = '" id="new_comm_' + k + '"></';
-                    new_htm = (z == "0") ? ('\n<ol style="clear:both;" class="commentlist commentnew' + new_htm + "ol>") : ('\n<ul class="children' + new_htm + "ul>");
-                    ok_htm = '\n<span id="success_' + k + b;
-                    ok_htm += "</span><span></span>\n";
-
-                    if (z == "0") {
-                        if (a("#postcomments .commentlist").length) {
-                            a("#postcomments .commentlist").before(new_htm)
+                    // 使用后端返回的HTML
+                    if (B.html) {
+                        if (z == "0") {
+                            // 顶级评论，添加到评论列表
+                            if (a(".commentlist").length) {
+                                a(".commentlist").append(B.html);
+                            } else {
+                                // 如果没有评论列表，创建一个
+                                a("#respond").before('<ol class="commentlist">' + B.html + '</ol>');
+                            }
                         } else {
-                            a("#respond").after(new_htm)
+                            // 回复评论，添加到父评论下的children列表
+                            var parent_li = a("#comment-" + z);
+                            if (parent_li.length) {
+                                var children_ul = parent_li.children(".children");
+                                if (children_ul.length) {
+                                    children_ul.append(B.html);
+                                } else {
+                                    parent_li.append('<ul class="children">' + B.html + '</ul>');
+                                }
+                            }
                         }
-                    } else {
-                        a("#respond").after(new_htm)
+                        
+                        // 滚动到新评论
+                        $body.animate({
+                            scrollTop: a("#comment-" + B.comment_id).offset().top - 200
+                        }, 500);
+                        
+                        // 高亮显示新评论
+                        a("#comment-" + B.comment_id).addClass("comment-new").fadeIn(400);
                     }
+                    
                     a("#comment-author-info").slideUp();
-                    console.log(a("#new_comm_" + k));
-                    a("#new_comm_" + k).hide().append(B);
-                    a("#new_comm_" + k + " li").append(ok_htm);
-                    a("#new_comm_" + k).fadeIn(4000);
-                    $body.animate({
-                        scrollTop: a("#new_comm_" + k).offset().top - 200
-                    },
-                    500);
-                    a(".comt-avatar .avatar").attr("src", a(".commentnew .avatar:last").attr("src"));
                     l();
-                    k++;
                     o = "";
                     a("*").remove("#edit_id");
                     A.style.display = "none";

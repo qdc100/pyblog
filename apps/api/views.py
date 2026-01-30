@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-from user.models import Ouser
-from qdc.models import Article, Tag, Category
+from apps.user.models import Ouser
+from apps.qdc100.models import Article, Tag, Category
 from .serializers import (UserSerializer, ArticleSerializer, TagSerializer, CategorySerializer)
 from rest_framework import viewsets
 from rest_framework.permissions import DjangoModelPermissionsOrAnonReadOnly

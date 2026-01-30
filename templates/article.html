@@ -15,12 +15,12 @@
 	    <div class="content">
             <div class="breadcrumbs">
                 <a title="返回首页" href="/"><i class="fa fa-home"></i></a><small>></small>
-                <a href="/category/{{ object.category.bigcategory.slug }}">{{ object.category.bigcategory.name }}</a> <small>></small>
+                <a href="{{ object.category.bigcategory.get_absolute_url }}">{{ object.category.bigcategory.name }}</a> <small>></small>
                 <a href="{{ object.category.get_absolute_url }}">{{ object.category.name }}</a>
                 <small>></small> <span class="muted">{{ object.title }}</span>
             </div>
             <header class="article-header">
-                <h1 class="article-title"><a href="/article/{{ object.slug }}">{{ object.title }}</a></h1>
+                <h1 class="article-title"><a href="{{ object.get_absolute_url }}">{{ object.title }}</a></h1>
                 <div class="meta">
                     <span id="mute-category" class="muted">
                         <i class="fa fa-list-alt"></i>
@@ -28,44 +28,27 @@
                     </span>
                     <span class="muted">
                         <i class="fa fa-user"></i>
-                        <a href="/author/{{ object.author.username }}">{{ object.author }}</a>
+                        <a href="{% url 'blog:author' object.author.username %}">{{ object.author }}</a>
                     </span>
                     <time class="muted"><i class="fa fa-clock-o"></i> {{ object.create_date|date:'y-m-d' }}</time>
                     <span class="muted"><i class="fa fa-eye"></i> {{ object.views }}浏览</span>
                     <span class="muted">
                         <i class="fa fa-comments-o"></i>
-                        <a href="/article/{{ object.slug }}#respond">0评论</a>
+                        <a href="{{ object.get_absolute_url }}#respond">0评论</a>
+                    </span>
+                    <span class="muted">
+                        <a href="javascript:void(0);" data-action="ding" data-id="{{ object.id }}" class="article-love-btn">
+                            <i class="fa fa-heart-o"></i> <span class="love-count">{{ object.loves }}</span>喜欢
+                        </a>
                     </span>
                 </div>
             </header>
             <article class="article-content">
-			    {{ article.body|safe }}
+			    {{ object.body|safe }}
                 <p>转载请注明：
-                    <a href="{% url 'blog:article' object.slug %}">picoyun</a> &raquo;
-                    <a href="{% url 'blog:article' object.slug %}">{{ object.title }}</a>
+                    <a href="/" class="muted">zxnas</a> &raquo;
+                    <a href="{{ object.get_absolute_url }}">{{ object.title }}</a>
                 </p>
-
-      
-                <div class="article-social">
-                            <a href="javascript:;" data-action="ding" data-id="{{ object.id }}" id="Addlike" class="action">
-                                <i class="fa fa-heart-o"></i>喜欢 (<span class="count">{{ object.loves }}</span>)
-                            </a>
-                            <span class="or">or</span>
-                            <span class="action action-share bdsharebuttonbox"><i class="fa fa-share-alt"></i>分享 (
-                                <span class="bds_count" data-cmd="count" title="累计分享0次">0</span>)
-                                <div class="action-popover">
-                                    <div class="popover top in">
-                                        <div class="arrow"></div>
-                                        <div class="popover-content">
-                                            <a href="#" class="sinaweibo fa fa-weibo" data-cmd="tsina" title="分享到新浪微博"></a>
-                                            <a href="#" class="bds_qzone fa fa-star" data-cmd="qzone" title="分享到QQ空间"></a>
-                                            <a href="#" class="bds_weixin fa fa-weixin" data-cmd="weixin" title="分享到微信"></a>
-                                            <a href="#" class="bds_more fa fa-ellipsis-h" data-cmd="more"></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </span>
-                </div>
             </article>
                 <footer class="article-footer">
                     <!--文章标签-->
@@ -84,12 +67,20 @@
                         <span class="article-nav-prev">
                             <i class="fa fa-angle-double-left"></i>
                             {% get_article_previous object.id as article_previous %}
-                            <a href="{% url 'blog:article'  article_previous.slug %}" rel="prev">{{ article_previous.title }}</a>
+                            {% if article_previous %}
+                                <a href="{% url 'blog:article'  article_previous.slug %}" rel="prev">{{ article_previous.title }}</a>
+                            {% else %}
+                                <span>没有上一篇</span>
+                            {% endif %}
                         </span>
                         <span class="article-nav-next">
                             {% get_article_next object.id as article_next %}
-                            <a href="{% url 'blog:article'  article_next.slug %}" rel="prev">{{ article_next.title }}</a>
-                            <i class="fa fa-angle-double-right"></i>
+                            {% if article_next %}
+                                <a href="{% url 'blog:article'  article_next.slug %}" rel="next">{{ article_next.title }}</a>
+                                <i class="fa fa-angle-double-right"></i>
+                            {% else %}
+                                <span>没有下一篇</span>
+                            {% endif %}
                         </span>
                 </nav>
 
@@ -122,3 +113,66 @@
 	    </div>
 </div>
 {% endblock body %}
+
+{% block scripts %}
+<script type="text/javascript">
+(function() {
+    function setupLoveButton() {
+        var loveBtn = document.querySelector('.article-love-btn');
+
+        if (!loveBtn) {
+            return;
+        }
+
+        loveBtn.style.color = '#f78585';
+        var icon = loveBtn.querySelector('i');
+        if (icon) icon.style.color = '#f78585';
+
+        loveBtn.addEventListener('mouseenter', function() {
+            this.style.color = '#e63946';
+            var icon = this.querySelector('i');
+            if (icon) icon.style.color = '#e63946';
+        });
+
+        loveBtn.addEventListener('mouseleave', function() {
+            this.style.color = '#f78585';
+            var icon = this.querySelector('i');
+            if (icon) icon.style.color = '#f78585';
+        });
+
+        loveBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            var articleId = this.getAttribute('data-id');
+            var loveCount = this.querySelector('.love-count');
+            var icon = this.querySelector('i');
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/love/', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+
+            xhr.onload = function() {
+                if (xhr.status === 200 && xhr.responseText !== 'error' && loveCount) {
+                    loveCount.textContent = xhr.responseText;
+                    if (icon) {
+                        icon.classList.remove('fa-heart-o');
+                        icon.classList.add('fa-heart');
+                    }
+                }
+            };
+
+            var data = 'um_id=' + encodeURIComponent(articleId);
+            xhr.send(data);
+        });
+    }
+
+    var loveBtn = document.querySelector('.article-love-btn');
+    if (!loveBtn) {
+        document.addEventListener('DOMContentLoaded', setupLoveButton);
+    } else {
+        setupLoveButton();
+    }
+})();
+</script>
+{% endblock scripts %}

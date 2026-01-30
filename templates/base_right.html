@@ -4,30 +4,26 @@
 
 
 {% block right %}
-        <aside class="sidebar">
-            <!--
+        <aside class="sidebar">        
             <div class="widget widget_text">
                 <div class="textwidget">
                     <div class="social">
-
-                        <a href="https://weibo.com/picoyun" rel="external nofollow" title="新浪微博" target="_blank"><i class="sinaweibo fa fa-weibo"></i></a><a
-                            href="" rel="external nofollow" title="腾讯微博" target="_blank"><i
-                            class="tencentweibo fa fa-tencent-weibo"></i></a><a class="weixin"><i class="weixins fa fa-weixin"></i>
+                        <a href="https://weibo.com/uvab" rel="external nofollow" title="新浪微博" target="_blank"><i class="sinaweibo fa fa-weibo"></i></a>
+                        <a class="weixin"><i class="weixins fa fa-weixin"></i>
                         <div class="weixin-popover">
                             <div class="popover bottom in">
                                 <div class="arrow"></div>
                                 <div class="popover-title"></div>
-                                <div class="popover-content"><img src="{% static 'images/个人微信.jpg' %}"></div>
+                                <div class="popover-content"><img src="{% static 'images/auther.jpg' %}"></div>
                             </div>
                         </div>
                     </a>
-                        <a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=mail@picoyun.com" rel="external nofollow" title="Email"
+                        <a href="http://mail.qq.com/cgi-bin/qm_share?t=qm_mailme&email=leyou@qq.com" rel="external nofollow" title="Email"
                            target="_blank"><i class="email fa fa-envelope-o"></i></a>
                         <a href="/feed/" rel="external nofollow" target="_blank" title="订阅本站"><i class="rss fa fa-rss"></i></a>
                     </div>
                 </div>
             </div>
-            -->
             <div class="widget widget_metaslider_widget">
                 <!--热门专题-->
                 <div class="title"><h2>热门专题</h2></div><!-- meta slider -->
@@ -104,7 +100,7 @@
                         {% get_article_list 'loves' 6 as hot_tag %}
                         {% for hot in hot_tag %}
                         <li>
-                            <a href="/article/{{ hot.slug }} " title="{{ hot.title }}"><span class="thumbnail"><img
+                            <a href="{% url 'blog:article' hot.slug %}" title="{{ hot.title }}"><span class="thumbnail"><img
                                 src="{{ hot.img_link }}" alt="{{ hot.title }}"/></span>
                                 <span class="text">{{ hot.title }}</span>
                                 <span class="muted">{{ hot.create_date|date:'Y-m-d' }}</span>
@@ -153,8 +149,7 @@
             </div>
 
             <!--精品推荐结束-->
-            <div class="widget widget_text">
-
-            </div>
         </aside>
 {% endblock right %}
+
+{% block scripts %}{% endblock scripts %}

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-from user.models import Ouser
+from apps.user.models import Ouser
 from rest_framework import serializers
-from qdc.models import Article, Tag, Category
+from apps.qdc100.models import Article, Tag, Category
 
 
 class UserSerializer(serializers.ModelSerializer):

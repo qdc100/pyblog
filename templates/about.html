@@ -1,0 +1,258 @@
+{%extends 'base.html' %}
+{%load blog_tags %}
+{% block title %}品味丨博主本人{% endblock title %}
+
+{% block description %}
+    <meta name="description" content="{% get_title category as bigcategory %}{{ bigcategory.description }}"/>
+    {% endblock description %}
+    {% block keywords %}
+    <meta name="keywords" content="{% get_title category as bigcategory %}{{ bigcategory.keywords }}"/>
+    {% endblock keywords %}
+{%block body%}
+<div class="pagewrapper clearfix">
+		<header class="pageheader clearfix">
+			<h1 class="pull-left">博主本人</h1>
+		</header>
+    <div class="article-content">
+        <div style="text-indent:0px;text-align:center">
+            <!-- personal -->
+            <h2 style="text-align: center;">个人简介</h2>
+            <p><img src="/static/images/picture.ico" style="border-radius:25%;width:100px" /></p>
+            <p style="text-align: center;font-size:16px">朝夕NAS</p>
+            <p id="brief" style="text-align: center;">爱生活、赏艺术、听音乐、看设计、学编程。</p>
+            <p><!--end personal --></p>
+            <p><!-- roadmap --></p>
+            <h2 style="text-align: center;margin-top:40px;margin-bottom:40px;">网站建设Roadmap</h2>
+
+            <div class="roadmap-container">
+                <div class="roadmap-card">
+                    <div class="card-icon">
+                        <i class="fa fa-rocket"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-date">2018年3月</div>
+                        <div class="card-title">首次部署站点</div>
+                        <div class="card-desc">主要提供上传下载，采用静态页面</div>
+                    </div>
+                </div>
+                <div class="roadmap-arrow">
+                    <i class="fa fa-chevron-right"></i>
+                </div>
+                <div class="roadmap-card">
+                    <div class="card-icon">
+                        <i class="fa fa-mobile"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-date">2023年6月</div>
+                        <div class="card-title">页面改版</div>
+                        <div class="card-desc">适应竖屏显示</div>
+                    </div>
+                </div>
+                <div class="roadmap-arrow">
+                    <i class="fa fa-chevron-right"></i>
+                </div>
+                <div class="roadmap-card">
+                    <div class="card-icon">
+                        <i class="fa fa-code"></i>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-date">2026年1月</div>
+                        <div class="card-title">Django建站</div>
+                        <div class="card-desc">融合了wordpress版本博客网站，使用AI改版和部署</div>
+                    </div>
+                </div>
+            </div>
+            <p><!-- end roadmap --></p>
+        </div>
+    </div>
+    <style>
+
+/* 响应式布局 */
+@media (min-width: 768px) {
+    .icon-contact {
+        height: 80px;
+        margin: auto;
+        width: 100%;
+        max-width:700px;
+    }
+    .icon-contact .fa{
+        line-height:70px;
+        font-size: 35px;
+        width: 70px;
+    }
+    .icon-contact .social-icon {
+        display: inline-block;
+        width: 70px;
+        height: 70px;
+        color: #fff;
+        border-radius: 100%;
+        margin: 6px;
+        text-align: center;
+        text-indent: 0px;
+    }
+}
+@media (max-width: 768px) {
+    .icon-contact {
+        height: 60px;
+        margin: auto;
+        width: 100%;
+        }
+    .icon-contact .fa{
+        line-height:50px;
+        font-size: 20px;
+        width: 50px;
+    }
+    .icon-contact .social-icon {
+        display: inline-block;
+        width: 50px;
+        height: 50px;
+        color: #fff;
+        border-radius: 100%;
+        margin: 6px;
+        text-align: center;
+        text-indent: 0px;
+    }
+}
+
+/* 社交符号颜色 */
+.icon-contact .sinaweibo{
+    background-color: #EC5B5B;
+}
+.icon-contact .tencentweibo{
+    background-color: #2BC0B5;
+}
+.icon-contact .wechat{
+    background-color: #49C085;
+}
+.icon-contact .qq{
+    background-color: #6F92FF;
+}
+.icon-contact .renren{
+    background-color: #7243D4;
+}
+.icon-contact .github{
+    background-color: #7782D1;
+}
+.icon-contact a{
+    color:#fff !important;
+}
+.icon-contact #icon{
+        float:left;
+}
+.icon-contact .col {
+    width: 16.666667%;
+    float:left;
+    position: relative;
+    min-height: 1px;
+}
+.icon-contact{
+max-width:700px;
+margin:auto;
+text-indent:0px;
+}
+.friend-link a{
+color:#00a67c !important;
+}
+.roadmap-container {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0;
+}
+
+.roadmap-card {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.roadmap-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #00a67c, #49C085);
+}
+
+.roadmap-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 166, 124, 0.2);
+    border-color: #00a67c;
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #00a67c, #49C085);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    color: #fff;
+    font-size: 24px;
+}
+
+.card-content {
+    text-align: center;
+}
+
+.card-date {
+    font-size: 13px;
+    color: #00a67c;
+    font-weight: bold;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.card-desc {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.roadmap-arrow {
+    color: #00a67c;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .roadmap-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .roadmap-arrow {
+        transform: rotate(90deg);
+    }
+
+    .roadmap-card {
+        width: 100%;
+    }
+}
+</style>
+        {% include 'comment_list.html' %}
+            <div class="commentnav"	></div>
+</div>
+{%endblock body%}

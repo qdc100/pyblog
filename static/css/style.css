@@ -4945,7 +4945,8 @@ a.badge-inverse:hover .label-arrow,a.label-inverse:hover .label-arrow {
 	word-wrap: break-word;
 	position: relative;
 	padding: 10px 20px 20px 20px;
-	background-color: #fff
+	background-color: #fff;
+	overflow: hidden
 }
 
 .article-content h2 {
@@ -5066,6 +5067,10 @@ a.badge-inverse:hover .label-arrow,a.label-inverse:hover .label-arrow {
 }
 
 .article-content img {
+	max-width: 100%;
+	width: 100%;
+	height: auto;
+	display: block;
 	margin: 0 auto
 }
 
@@ -5194,7 +5199,9 @@ a.badge-inverse:hover .label-arrow,a.label-inverse:hover .label-arrow {
 .article-nav span {
 	float: left;
 	position: relative;
-	max-width: 50%
+	max-width: 50%;
+	white-space: nowrap;
+	overflow: visible
 }
 
 .article-nav span.article-nav-next {
@@ -6199,6 +6206,17 @@ a.badge-inverse:hover .label-arrow,a.label-inverse:hover .label-arrow {
 	position: relative
 }
 
+.switch-author {
+	font-size: 12px;
+	color: #00a67c;
+	text-decoration: none
+}
+
+.switch-author:hover {
+	color: #008f6d;
+	text-decoration: underline
+}
+
 #cancel-comment-reply-link {
 	display: none;
 	color: #bbb;
@@ -6275,6 +6293,30 @@ a.badge-inverse:hover .label-arrow,a.label-inverse:hover .label-arrow {
 
 #Addlike:hover {
 	background-color: #f17067
+}
+
+.muted .article-love-btn,
+.article-love-btn {
+	color: #f78585 !important;
+	text-decoration: none;
+	transition: color 0.3s;
+	cursor: pointer
+}
+
+.muted .article-love-btn:hover,
+.article-love-btn:hover {
+	color: #f17067 !important;
+	text-decoration: none
+}
+
+.muted .article-love-btn .fa-heart,
+.article-love-btn .fa-heart {
+	color: #f78585
+}
+
+.muted .article-love-btn:hover .fa-heart,
+.article-love-btn:hover .fa-heart {
+	color: #f17067
 }
 
 .action {

@@ -6,17 +6,19 @@ services:
     image: swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/mysql:8.0
     container_name: pyblog_db
     restart: unless-stopped
-    env_file:
-      - .env.production
     environment:
       TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
       - ./data/mysql:/var/lib/mysql
     ports:
       - "3306:3306"
     command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --max_connections=200 --innodb_buffer_pool_size=256M
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$DB_ROOT_PASSWORD"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -30,15 +32,20 @@ services:
       dockerfile: Dockerfile
     container_name: pyblog_web
     restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+    env_file:
+      - .env.production
     volumes:
       - ./staticfiles:/app/staticfiles
       - ./media:/app/media
       - ./whoosh_index:/app/whoosh_index
       - ./static:/app/static
+      - ./apps:/app/apps
+      - ./templates:/app/templates
+      - ./blog:/app/blog
     ports:
       - "8000:8000"
-    env_file:
-      - .env.production
     depends_on:
       db:
         condition: service_healthy

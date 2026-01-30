@@ -1,5 +1,13 @@
 {% load static %}
 {% load comment_tags oauth_tags %}
+<script>
+function handleCommentSubmit(event) {
+    if (event.ctrlKey && event.keyCode == 13) {
+        document.getElementById("submit").click();
+        return false;
+    }
+}
+</script>
 <div id="respond" class="no_webshot">
 		<form action="/comment/add" method="post" id="commentform">
 			{% csrf_token %}
@@ -17,7 +25,7 @@
             {% if request.session.nick|default:'' != '' %}
                 {% get_tourist_data request.session.tid as tourist %}
                 <div class="comt-avatar pull-left">
-                    <img alt='' src='/media/avatar' class='avatar avatar-54 photo avatar-default' height='54' width='54' />			    </div>
+                    <img alt='' src='/media/avatar/default.png' class='avatar avatar-54 photo avatar-default' height='54' width='54' />			    </div>
                 <div class="comt-author pull-left" id="nick">
                 {{ tourist.nickname }}
 
@@ -37,7 +45,7 @@
 		<div class="comt">
 			<div class="comt-box">
                 <h3>发表我的评论</h3>
-				<textarea placeholder="写点什么..." class="input-block-level comt-area" name="w" id="comment" cols="100%" rows="3" tabindex="1" onkeydown="if(event.ctrlKey&amp;&amp;event.keyCode==13){document.getElementById('submit').click();return false};"></textarea><textarea name="comment" cols="100%" rows="4" style="display:none"></textarea>
+				<textarea placeholder="写点什么..." class="input-block-level comt-area" name="w" id="comment" cols="100%" rows="3" tabindex="1" onkeydown="handleCommentSubmit(event)"></textarea><textarea name="comment" cols="100%" rows="4" style="display:none"></textarea>
 				<div class="comt-ctrl">
 					<button class="btn btn-primary pull-right" type="submit" name="submit" id="submit" tabindex="5"><i class="fa fa-check-square-o"></i> 提交评论</button>
 					<div class="comt-tips pull-right"><input type='hidden' name='comment_post_ID' value='{{ category }}' id='comment_post_ID' />
@@ -69,6 +77,12 @@
     {% get_comment_user_count category as  user_num%}
     {% build_comment_tree category request.path as htm %}
 {% elif category == 'about' %}
+    {% get_comment_user_count category as  user_num%}
+    {% build_comment_tree category request.path as htm %}
+{% elif category == 'nasweb' %}
+    {% get_comment_user_count category as  user_num%}
+    {% build_comment_tree category request.path as htm %}
+{% elif category == 'hub' %}
     {% get_comment_user_count category as  user_num%}
     {% build_comment_tree category request.path as htm %}
 {% else %}

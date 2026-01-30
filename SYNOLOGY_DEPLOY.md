@@ -4,7 +4,7 @@
 
 ### 1. 准备文件
 
-将以下文件和文件夹上传到群晖的共享文件夹（例如 `/volume1/docker/pyblog`）：
+将以下文件和文件夹上传到群晖的共享文件夹（例如 `/volume3/docker/pyblog`）：
 
 ```
 /volume1/docker/pyblog/
@@ -34,7 +34,7 @@ SECRET_KEY=your-secret-key-here
 DEBUG=False
 
 # 允许的主机（重要：设置为群晖的实际 IP 或域名）
-ALLOWED_HOSTS=192.168.1.99,192.168.1.99:8000,www.picoyun.com,www.picoyun.com:8000
+ALLOWED_HOSTS=192.168.1.99,192.168.1.99:8000,www.zxnas.com,www.zxnas.com:8000
 
 # 数据库配置
 DB_HOST=db
@@ -47,7 +47,7 @@ DB_ROOT_PASSWORD=RootPassword123!
 
 **重要提示**：
 - 本配置使用群晖 IP：192.168.1.99
-- 本配置使用域名：www.picoyun.com
+- 本配置使用域名：www.zxnas.com
 - 如需修改，请更新 `ALLOWED_HOSTS` 中的 IP 地址和域名
 
 ### 3. 启用群晖 SSH（可选但推荐）
@@ -101,7 +101,7 @@ docker-compose -f docker-compose.synology.yml logs -f db
 
 在浏览器中访问：
 - `http://192.168.1.99:8000`（通过群晖 IP 访问）
-- `http://www.picoyun.com:8000`（通过域名访问，需要配置 DNS）
+- `http://www.zxnas.com:8000`（通过域名访问，需要配置 DNS）
 
 ## 数据持久化说明
 
@@ -196,8 +196,8 @@ docker-compose -f docker-compose.synology.yml exec web python manage.py createsu
 
 ### 通过域名访问
 
-如果配置了 DNS 解析，将 `www.picoyun.com` 指向 `192.168.1.99`，则可以通过以下方式访问：
-- `http://www.picoyun.com:8000`
+如果配置了 DNS 解析，将 `www.zxnas.com` 指向 `192.168.1.99`，则可以通过以下方式访问：
+- `http://www.zxnas.com:8000`
 
 **注意**：本部署方案不包含 nginx 配置，直接通过 Gunicorn 服务访问。如需使用 80/443 端口，请配置路由器端口转发或使用群晖的反向代理功能。
 

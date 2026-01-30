@@ -1,12 +1,19 @@
 ﻿{%extends 'base_right.html'%}
 {% load blog_tags static comment_tags%}
 
-{% block title %}品味 | picoyun的个人博客{% endblock title %}
+{% block title %}品味 | zxnas的个人博客{% endblock title %}
+
+
+
 {% block description %}
-<meta name="description" content="picoyun的个人博客，记录生活的瞬间，分享学习的心得，感悟生活，留住感动，静静寻觅生活的美好"/>
-{% endblock description %}
-{% block keywords %}
-<meta name="keywords" content="picoyun,Python,Django,静觅,网络,IT,技术,博客,个人博客"/>
+
+    <meta name="description" content="zxnas的个人博客，记录生活的瞬间，分享学习的心得，感悟生活，留住感动，静静寻觅生活的美好"/>
+
+    {% endblock description %}
+
+    {% block keywords %}
+
+    <meta name="keywords" content="zxnas,Python,Django,静觅,网络,IT,技术,博客,个人博客"/>
 {% endblock keywords %}
 {% block body%}
     <div class="content-wrap">
@@ -47,21 +54,19 @@
                             {% for hot in hot_article %}
                             <li>
                                 <p><span class="muted">
-                                    <a href="javascript:;" data-action="ding" data-id="{{ hot.id }}" id="Addlike" class="action">
-                                        <i class="fa fa-heart-o"></i><span class="count">{{ hot.loves }}</span> 喜欢</a>
-                                    </span>
-                                </p>
+                                    <i class="fa fa-eye"></i><span class="count">{{ hot.views }}</span> 浏览
+                                </span></p>
                                 <span class="label label-1">{{ forloop.counter}}</span>
-                                <a href="/article/{{ hot.slug }}" title="{{ hot.title }}">{{ hot.title }}</a>
+                                <a href="{% url 'blog:article' hot.slug %}" title="{{ hot.title }}">{{ hot.title }}</a>
                             </li>
                         {% endfor %}
                     </ul>
                 </div>
             </div>
-        {% for article in page_obj %}
+        {% for article in articles %}
             <article class="excerpt">
                 <header><a class="label label-important" href="{{ article.category.get_absolute_url }}">{{ article.category.name }}<i class="label-arrow"></i></a>
-                    <h2><a target="_blank" href="/article/{{ article.slug }}" title="{{ article.title }}">{{ article.title }} </a></h2>
+                    <h2><a target="_blank" href="{{ article.get_absolute_url }}" title="{{ article.title }}">{{ article.title }} </a></h2>
                 </header>
                 <div class="focus">
                     <a target="_blank" href="{{ article.get_absolute_url }}">
@@ -76,7 +81,7 @@
                     <span class="muted"><i class="fa fa-clock-o"></i> {{ article.create_date|date:'Y-m-d' }}</span>
                     <span class="muted"><i class="fa fa-eye"></i> {{ article.views }}浏览</span>
                     <span class="muted"><i class="fa fa-comments-o"></i>
-                        <a target="_blank" href="/article/{{ article.slug }}#comments">{% get_comment_count article.id  article.id%}评论</a>
+                        <a target="_blank" href="{{ article.get_absolute_url }}#comments">{% get_comment_count article.id  article.id%}评论</a>
                     </span>
                     <span class="muted"><a href="javascript:;" data-action="ding" data-id="{{ article.id }}" id="Addlike" class="action">
                         <i class="fa fa-heart-o"></i><span class="count">{{ article.loves }}</span>喜欢</a>

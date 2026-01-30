@@ -1,0 +1,301 @@
+{%extends 'base.html' %}
+{%load blog_tags %}
+{% block title %}品味丨朝夕NAS{% endblock title %}
+
+{% block description %}
+    <meta name="description" content="朝夕NAS - 家庭云存储中心，提供大文件云传输、相册浏览、软件下载、电子图书等服务"/>
+    {% endblock description %}
+    {% block keywords %}
+    <meta name="keywords" content="NAS,云存储,相册,软件下载,电子图书/>
+    {% endblock keywords %}
+{%block body%}
+<div class="pagewrapper clearfix">
+		<header class="pageheader clearfix">
+			<h1 class="pull-left">朝夕NAS</h1>
+		</header>
+    <div class="article-content">
+        <div style="text-indent:0px;text-align:center">
+            <p><!-- services --></p>
+            <h2 style="text-align: center;margin-top:40px;margin-bottom:40px;">服务导航</h2>
+            <div class="tools-links">
+                <a href="{% url 'qdc100:hub' %}" target="_blank" class="tool-link"><i class="fa fa-cloud-upload"></i> 大文件云传输</a>
+                <a href="https://www.zxnas.com:9443/photo/#!Albums" target="_blank" class="tool-link"><i class="fa fa-photo"></i> 相册浏览</a>
+                <a href="https://www.zxnas.com:9011/sharing/LFnokaKQ8" target="_blank" class="tool-link"><i class="fa fa-download"></i> 软件&App下载</a>
+                <a href="https://www.zxnas.com:8183" title="有时可能未启动服务" target="_blank" class="tool-link"><i class="fa fa-book"></i> 电子图书</a>
+                <a href="https://www.zxnas.com:8188" target="_blank" class="tool-link"><i class="fa fa-lock"></i> Bitwarden</a>
+                <a href="https://www.zxnas.com:5144" title="有时可能未启动服务" target="_blank" class="tool-link"><i class="fa fa-list"></i> Alist</a>
+                <a href="https://www.zxnas.com:1180" title="有时可能未启动服务" target="_blank" class="tool-link"><i class="fa fa-gears"></i> openWRT</a>
+            </div>
+
+            <p><!-- end services --></p>
+            <p><!-- movies --></p>
+            <h2 style="text-align: center;margin-top:40px;margin-bottom:40px;">经典电影</h2>
+            <div style="text-align:center;margin-bottom:20px;">
+                <p style="color:#666;font-size:14px;">电影来自网络，用于测试，如有侵权请到'关于'页面下留言。</p>
+            </div>
+            <div style="text-align:center;margin-bottom:30px;">
+                <img src="/static/images/filmposter.png" style="border-radius:10px;width:600px" />
+            </div>
+            <div style="text-align:center;">
+                <p>获奖电影绿皮书、实习生等，经典美剧权游、老友记、破产姐妹等...</p>
+                <p>请获得帐号，登录<a href="https://www.zxnas.com:9011/video" target="_blank">DS video</a>观赏。</p>
+            </div>
+            <p><!-- end movies --></p>
+
+            <p><!-- media reports --></p>
+            <h2 style="text-align: center;margin-top:40px;margin-bottom:40px;">媒体报道</h2>
+            <div class="media-reports">
+                <ul>
+                    <li><a href="/static/nasweb/20220204_RY_DongAo.html" target="_blank">20220204-冬奥小主播(海米)</a></li>
+                    <li><a href="/static/nasweb/20200831BOWEN_KXDYT.html" target="_blank">20200831-开学第一天(青岛新闻网)</a></li>
+                    <li><a href="/static/nasweb/MP4/2020Bowen_YNJXF.mp4" target="_blank">20200525-新冠疫情后博文开学第一天(大众V视)</a></li>
+                    <li><a href="/static/nasweb/201901_RY_HQXTS.html" target="_blank">20190101-环球小天使总决赛(当代娱乐网)</a></li>
+                    <li><a href="/static/nasweb/201810_RY_HQXTS_HX.html" target="_blank">20181023-环球小天使海选(新浪看点)</a></li>
+                    <li><a href="/static/nasweb/20170416_RY_HXGC.html" target="_blank">20170416-海信广场儿童时装秀(美篇)</a></li>
+                    <li><a href="/static/nasweb/MP4/201701SDTV_model.mp4" target="_blank">20170101-山东卫视花儿朵朵开(156M)</a></li>
+                    <li><a href="/static/nasweb/20160204_XNWH_1_clean.html" target="_blank">20160204-新年晚会报道(新民网)</a></li>
+                    <li><a href="/static/nasweb/20160204_XNWH_2_clean.html" target="_blank">20160204-新年晚会报道(大众网)</a></li>
+                </ul>
+            </div>
+            <p><!-- end media reports --></p>
+        </div>
+    </div>
+    <style>
+/* 媒体报道列表样式 */
+.media-reports {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.media-reports ul {
+    list-style: none;
+    padding: 0;
+}
+
+.media-reports li {
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.media-reports li a {
+    color: #00a67c;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.media-reports li a:hover {
+    text-decoration: underline;
+}
+
+/* 工具链接样式 */
+.tools-links {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.tools-links .tool-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #f9f9f9;
+    border-radius: 5px;
+    color: #00a67c;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.tools-links .tool-link:hover {
+    background: #00a67c;
+    color: #fff;
+}
+
+.tools-links .tool-link i {
+    margin-right: 5px;
+}
+
+/* 响应式布局 */
+@media (min-width: 768px) {
+    .icon-contact {
+        height: 80px;
+        margin: auto;
+        width: 100%;
+        max-width:700px;
+    }
+    .icon-contact .fa{
+        line-height:70px;
+        font-size: 35px;
+        width: 70px;
+    }
+    .icon-contact .social-icon {
+        display: inline-block;
+        width: 70px;
+        height: 70px;
+        color: #fff;
+        border-radius: 100%;
+        margin: 6px;
+        text-align: center;
+        text-indent: 0px;
+    }
+}
+@media (max-width: 768px) {
+    .icon-contact {
+        height: 60px;
+        margin: auto;
+        width: 100%;
+        }
+    .icon-contact .fa{
+        line-height:50px;
+        font-size: 20px;
+        width: 50px;
+    }
+    .icon-contact .social-icon {
+        display: inline-block;
+        width: 50px;
+        height: 50px;
+        color: #fff;
+        border-radius: 100%;
+        margin: 6px;
+        text-align: center;
+        text-indent: 0px;
+    }
+}
+
+/* 社交符号颜色 */
+.icon-contact .sinaweibo{
+    background-color: #EC5B5B;
+}
+.icon-contact .tencentweibo{
+    background-color: #2BC0B5;
+}
+.icon-contact .wechat{
+    background-color: #49C085;
+}
+.icon-contact .qq{
+    background-color: #6F92FF;
+}
+.icon-contact .renren{
+    background-color: #7243D4;
+}
+.icon-contact .github{
+    background-color: #7782D1;
+}
+.icon-contact a{
+    color:#fff !important;
+}
+.icon-contact #icon{
+        float:left;
+}
+.icon-contact .col {
+    width: 16.666667%;
+    float:left;
+    position: relative;
+    min-height: 1px;
+}
+.icon-contact{
+max-width:700px;
+margin:auto;
+text-indent:0px;
+}
+.friend-link a{
+color:#00a67c !important;
+}
+.tech{
+    max-width:700px;
+    margin:auto;
+ }
+ .tech .item{
+    width:100%;
+    clear:both;
+    margin-right:auto;
+    margin-left:auto;
+    height:35px;
+ }
+ .tech .describe{
+    font-family: "Microsoft Yahei";
+    margin-right: 12px;
+    text-align: center;
+ }
+ .tech .progress {
+  float:left;
+  height: 25px;
+  background: #f2f2f2;
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+  width:70%;
+}
+.tech .progress > span {
+  position: relative;
+  float: left;
+  margin: 0 -1px;
+  min-width: 30px;
+  height: 25px;
+  line-height: 21px;
+  text-align: right;
+  background: #cccccc;
+  border: none;
+  border-color: #bfbfbf #b3b3b3 #9e9e9e;
+  -webkit-box-shadow: inset 0 1px rgba(255, 255, 255, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+.tech  .progress > span > span {
+    padding: 0 8px;
+    font-size: 14px;
+    color: #404040;
+    color: rgba(0, 0, 0, 0.7);
+    font-family: "Microsoft Yahie";
+    line-height: 25px;
+}
+.tech .progress > span:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: 25px;
+  border-radius: 10px;
+}
+.tech .progress .green {
+  background: #49C085;
+}
+.tech .progress .darkblue {
+  background: #7782D1;
+}
+.tech .progress .red {
+  background:  rgb(245, 138, 135);
+}
+.tech .progress .orange {
+  background: #f2b63c;
+}
+.tech .progress .blue {
+  background: #6F92FF;
+}
+@media (min-width: 750px) {
+    .tech .describe{
+        width:130px;
+        float:left;
+    }
+    .tech .progress {
+        width:79%;
+        float:left;
+    }
+}
+@media (max-width: 750px) {
+    .tech .describe{
+        width:100%;
+        margin-bottom:5px;
+        text-align:left;
+    }
+    .tech .progress {
+        width:100%;
+        margin-bottom:5px;
+    }
+}
+</style>
+</div>
+{%endblock body%}

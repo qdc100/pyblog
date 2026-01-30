@@ -8,6 +8,9 @@ __pycache__/
 dist/
 build/
 *.egg
+.pytest_cache/
+.coverage
+htmlcov/
 
 # Virtual Environment
 venv/
@@ -22,6 +25,7 @@ db.sqlite3
 db.sqlite3-journal
 /media/
 /staticfiles/
+/static/
 /whoosh_index/
 
 # IDE
@@ -30,30 +34,46 @@ db.sqlite3-journal
 *.swp
 *.swo
 *~
+*.sublime-project
+*.sublime-workspace
 
 # OS
 .DS_Store
 Thumbs.db
+desktop.ini
 
 # Git
 .git/
 .gitignore
 .gitattributes
+.github/
 
 # Docker
 Dockerfile
 docker-compose.yml
 docker-compose.synology.yml
+docker-compose.*.yml
 .dockerignore
 
 # Documentation
 *.md
 LICENSE
+README*
 
 # Environment
 .env
 .env.local
+.env.development
 # 注意：.env.production 需要被复制到镜像中，所以不在这里忽略
+
+# Data directories
+data/
+staticfiles/
+whoosh_index/
 
 # Other
 *.sql
+*.bak
+*.tmp
+*.swp
+.sync.ffs_db
