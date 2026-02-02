@@ -375,23 +375,99 @@ def AjaxImageUploadView(request):
 
     if request.method == 'POST' and request.FILES.get('image'):
         image = request.FILES['image']
+
+        # 验证文件类型
+        allowed_extensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp']
+        name, ext = os.path.splitext(image.name.lower())
+        if ext.lower() not in allowed_extensions:
+            return HttpResponse(
+                json.dumps({'success': False, 'error': f'不支持的文件格式：{ext}，仅支持 {", ".join(allowed_extensions)}'}),
+                content_type='application/json',
+                status=400
+            )
+
+        # 验证文件大小 (限制为 10MB)
+        max_size = 10 * 1024 * 1024
+        if image.size > max_size:
+            return HttpResponse(
+                json.dumps({'success': False, 'error': f'文件大小不能超过 10MB，当前大小：{image.size / (1024 * 1024):.2f}MB'}),
+                content_type='application/json',
+                status=400
+            )
+
         # 将文件名转换为小写，避免大小写问题
         original_name = image.name
-        name, ext = os.path.splitext(original_name)
-        image.name = f"{name.lower()}{ext.lower()}"
+        image.name = f"{name}{ext}"
 
-        name = request.POST.get('name', image.name)
-        image_upload = ImageUpload.objects.create(
-            image=image,
-            name=name,
-            uploader=request.user
-        )
-        return HttpResponse(
-            json.dumps({'success': True, 'image_url': image_upload.image.url}),  # type: ignore[attr-defined]
-            content_type='application/json'
-        )
+        name = request.POST.get('name', original_name)
+
+        try:
+            # 验证图片是否有效
+            from PIL import Image
+            from io import BytesIO
+
+            # 读取并验证图片
+            img = Image.open(image)
+            img.verify()  # 验证图片文件是否有效
+
+            # 重置文件指针，因为 verify() 会消耗文件内容
+            image.seek(0)
+
+            # 重新打开图片以获取更多信息
+            img = Image.open(image)
+            img_format = img.format
+            img_mode = img.mode
+            img_size = img.size
+
+            # 如果是 CMYK 模式的 JPEG，转换为 RGB
+            if img_format == 'JPEG' and img_mode == 'CMYK':
+                image.seek(0)
+                img = Image.open(image)
+                img = img.convert('RGB')
+
+                # 保存到 BytesIO
+                buffer = BytesIO()
+                img.save(buffer, format='JPEG', quality=95, icc_profile=None)
+                buffer.seek(0)
+
+                # 创建新的 SimpleUploadedFile
+                from django.core.files.uploadedfile import SimpleUploadedFile
+                image = SimpleUploadedFile(
+                    name=image.name,
+                    content=buffer.read(),
+                    content_type='image/jpeg'
+                )
+
+            # 创建 ImageUpload 对象
+            image_upload = ImageUpload.objects.create(
+                image=image,
+                name=name,
+                uploader=request.user
+            )
+
+            return HttpResponse(
+                json.dumps({
+                    'success': True,
+                    'image_url': image_upload.image.url,  # type: ignore[attr-defined]
+                    'format': img_format,
+                    'mode': img_mode,
+                    'size': img_size
+                }),
+                content_type='application/json'
+            )
+
+        except Exception as e:
+            return HttpResponse(
+                json.dumps({
+                    'success': False,
+                    'error': f'图片处理失败：{str(e)}'
+                }),
+                content_type='application/json',
+                status=400
+            )
+
     return HttpResponse(
-        json.dumps({'success': False, 'error': '上传失败'}),
+        json.dumps({'success': False, 'error': '上传失败：未找到图片文件'}),
         content_type='application/json',
         status=400
     )

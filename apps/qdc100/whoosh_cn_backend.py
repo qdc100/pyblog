@@ -59,6 +59,28 @@ from whoosh.writing import AsyncWriter
 
 # 导入结巴分词，更换搜索引擎
 from jieba.analyse import ChineseAnalyzer
+import jieba
+
+# 配置 jieba 以支持更多中文词汇，包括短词
+# 开启 PaddlePaddle 模式以获得更好的分词效果（如果安装了 paddlepaddle）
+try:
+    import paddlepaddle
+    jieba.enable_paddle()
+except ImportError:
+    pass
+
+# 添加自定义词典，支持短词和常见词汇
+# 这里可以添加项目中常见的短词
+common_short_words = [
+    '做图', '发起', '图解', '教程', '指南', '技巧',
+    '开发', '部署', '配置', '优化', '调试',
+    '前端', '后端', '全栈', '数据库', '缓存',
+]
+for word in common_short_words:
+    jieba.add_word(word)
+
+# 使用标准的 ChineseAnalyzer
+CustomChineseAnalyzer = ChineseAnalyzer
 
 DATETIME_REGEX = re.compile(r'^(?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2})T(?P<hour>\d{2}):(?P<minute>\d{2}):(?P<second>\d{2})(\.\d{3,6}Z?)?$')
 LOCALS = threading.local()
@@ -131,7 +153,16 @@ class WhooshSearchBackend(BaseSearchBackend):
             self.storage = LOCALS.RAM_STORE
 
         self.content_field_name, self.schema = self.build_schema(connections[self.connection_alias].get_unified_index().all_searchfields())
-        self.parser = QueryParser(self.content_field_name, schema=self.schema)
+
+        # 创建支持中文模糊搜索的解析器
+        # OrGroup: 使用 OR 连接搜索词，提高召回率
+        # FuzzyTermPlugin: 支持模糊匹配
+        from whoosh.qparser import OrGroup, FuzzyTermPlugin, PhrasePlugin
+
+        self.parser = QueryParser(self.content_field_name, schema=self.schema, group=OrGroup)
+        # 添加模糊搜索插件
+        self.parser.add_plugin(FuzzyTermPlugin())
+        self.parser.add_plugin(PhrasePlugin())
 
         if new_index is True:
             self.index = self.storage.create_index(self.schema)
@@ -174,8 +205,8 @@ class WhooshSearchBackend(BaseSearchBackend):
             elif field_class.field_type == 'edge_ngram':
                 schema_fields[field_class.index_fieldname] = NGRAMWORDS(minsize=2, maxsize=15, at='start', stored=field_class.stored)
             else:
-                # 调用结巴分词
-                schema_fields[field_class.index_fieldname] = TEXT(stored=True, analyzer=ChineseAnalyzer(), sortable=True)
+                # 调用自定义结巴分词器
+                schema_fields[field_class.index_fieldname] = TEXT(stored=True, analyzer=CustomChineseAnalyzer(), sortable=True)
 
             if field_class.document is True:
                 content_field_name = field_class.index_fieldname
@@ -349,13 +380,25 @@ class WhooshSearchBackend(BaseSearchBackend):
 
         query_string = force_str(query_string)
 
-        # A one-character query (non-wildcard) gets nabbed by a stopwords
+        # A one-character query (non-wildcard) gets nabed by a stopwords
         # filter and should yield zero results.
         if len(query_string) <= 1 and query_string != u'*':
             return {
                 'results': [],
                 'hits': 0,
             }
+
+        # 优化中文搜索：对短词（2-3个字符）进行模糊匹配
+        # 使用 jieba 进行分词，并转换为 OR 查询以提高召回率
+        if len(query_string) <= 3 and query_string != u'*':
+            # 对短词添加模糊搜索（使用波浪号 ~）
+            query_words = list(jieba.cut(query_string))
+            if len(query_words) == 1:
+                # 单个短词，使用模糊搜索
+                query_string = u'%s~2' % query_string
+            else:
+                # 多个词，使用 OR 连接
+                query_string = u' OR '.join(query_words)
 
         reverse = False
 
@@ -796,6 +839,25 @@ class WhooshSearchQuery(BaseSearchQuery):
         to escape reserved characters. Instead, the whole word should be
         quoted.
         """
+        # 优化：对中文进行特殊处理，避免不必要的转义
+        # 如果查询片段主要是中文，直接返回，不进行特殊字符处理
+        chinese_chars = 0
+        for char in query_fragment:
+            if '\u4e00' <= char <= '\u9fff':
+                chinese_chars += 1
+
+        # 如果中文字符占比超过 50%，认为是中文查询，减少转义
+        if chinese_chars > len(query_fragment) * 0.5:
+            # 对中文查询，只处理保留字，不处理特殊字符
+            words = query_fragment.split()
+            cleaned_words = []
+            for word in words:
+                if word in self.backend.RESERVED_WORDS:
+                    word = word.replace(word, word.lower())
+                cleaned_words.append(word)
+            return ' '.join(cleaned_words)
+
+        # 对非中文查询，使用原有逻辑
         words = query_fragment.split()
         cleaned_words = []
 

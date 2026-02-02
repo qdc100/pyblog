@@ -199,15 +199,10 @@ WHITENOISE_MANIFEST_STRICT = False
 MEDIA_URL = "/media/"   # 媒体文件别名(相对路径) 和 绝对路径
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# 在生产环境中使用 WhiteNoise 提供静态文件和媒体文件
+# 在生产环境中使用 WhiteNoise 提供静态文件
 if not DEBUG:
     WHITENOISE_ROOT = BASE_DIR / 'static'
     WHITENOISE_ALLOW_ALL_ORIGINS = True
-    # 配置 WhiteNoise 服务媒体文件
-    WHITENOISE_SERVE_FILES_AT = [
-        (BASE_DIR / 'static', '/static/'),
-        (BASE_DIR / 'media', '/media/'),
-    ]
 
 # 统一分页设置
 BASE_PAGE_BY = 10
