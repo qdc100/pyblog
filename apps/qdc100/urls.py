@@ -19,7 +19,7 @@ urlpatterns = [
     re_path(r'^category/hub/$', HubView, name='hub'),
     # 分类页面
     re_path(
-        r'^category/(?P<bigslug>.*?)/(?P<slug>.*?)',
+        r'^category/(?P<bigslug>.*?)/(?:(?P<slug>.*?)/?)?$',
         IndexView.as_view(template_name='content.html'), name='category'),
     # 归档页面
     re_path(

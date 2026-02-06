@@ -35,7 +35,7 @@ EXPOSE 8000
 
 # 健康检查（使用Python避免依赖curl）
 HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
-    CMD python -c "import urllib.request; urllib.request.urlopen('http://192.168.1.99:8000/', timeout=5)" || exit 1
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/', timeout=5)" || exit 1
 
 # 设置入口脚本
 COPY docker-entrypoint.sh /entrypoint.sh

@@ -45,16 +45,9 @@ urlpatterns = [
     re_path(r'^robots\.txt$', TemplateView.as_view(template_name='robots.txt', content_type='text/plain')),  # robots.txt
 ]
 
-# 在所有环境下提供媒体文件
+# 在开发环境提供媒体文件（生产环境由 Nginx 处理）
 if settings.DEBUG:
-    # 开发环境：使用 Django 的静态文件服务
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-else:
-    # 生产环境：使用自定义视图提供媒体文件（通过 WhiteNoise 缓存）
-    from apps.qdc100.media_views import serve_media_file
-    urlpatterns += [
-        re_path(r'^media/(?P<path>.*)$', serve_media_file, name='serve_media_file'),
-    ]
 
 if settings.API_FLAG:
     urlpatterns.append(re_path(r'^api/v1/', include(router.urls)))    # restframework

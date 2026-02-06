@@ -79,7 +79,6 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',  # 国际化支持
     'django.middleware.common.CommonMiddleware',
@@ -189,20 +188,9 @@ STATICFILES_DIRS = [
 ]
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# WhiteNoise 配置
-WHITENOISE_USE_FINDERS = True
-WHITENOISE_STATIC_PREFIX = '/static/'
-WHITENOISE_SKIP_SERVE_VERIFICATION = True
-WHITENOISE_MANIFEST_STRICT = False
-
 # 媒体文件收集
-MEDIA_URL = "/media/"   # 媒体文件别名(相对路径) 和 绝对路径
+MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / 'media'
-
-# 在生产环境中使用 WhiteNoise 提供静态文件
-if not DEBUG:
-    WHITENOISE_ROOT = BASE_DIR / 'static'
-    WHITENOISE_ALLOW_ALL_ORIGINS = True
 
 # 统一分页设置
 BASE_PAGE_BY = 10

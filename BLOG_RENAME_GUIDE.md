@@ -7,12 +7,12 @@
 ### 1. 配置文件（1个）
 
 #### `blog/settings.py`
-- **第 224 行**：`SITE_DESCRIPTION = "zxnas的个人网站，记录生活的瞬间，分享学习的心得，感悟生活。"`
+- **第 212 行**：`SITE_DESCRIPTION = "zxnas的个人网站，记录生活的瞬间，分享学习的心得，感悟生活。"`
   - 改为：`SITE_DESCRIPTION = "你的描述"`
-- **第 226 行**：`SITE_KEYWORDS = "zxnas,网络,IT,技术,博客"`
+- **第 214 行**：`SITE_KEYWORDS = "zxnas,网络,IT,技术,博客"`
   - 改为：`SITE_KEYWORDS = "你的名字,网络,IT,技术,博客"`
 
-### 2. Python 代码文件（5个）
+### 2. Python 代码文件（4个）
 
 #### `apps/qdc100/views.py`
 - **第 2 行**：`__author__ = 'zxnas'`
@@ -30,7 +30,7 @@
 - **第 2 行**：`__author__ = 'zxnas'`
   - 改为：`__author__ = '你的名字'`
 
-### 3. 模板文件（9个）
+### 3. 模板文件（8个）
 
 #### `templates/index.html`
 - **第 4 行**：`{% block title %}品味 | zxnas的个人博客{% endblock title %}`
@@ -41,14 +41,14 @@
   - 改为：`<meta name="keywords" content="你的名字,Python,Django,静觅,网络,IT,技术,博客,个人博客"/>`
 
 #### `templates/base.html`
-- **第 151 行**：`<meta name="keywords" content="zxnas,品味,Python,Django,HTML,JS,教程">`
+- **第 84 行**：`<meta name="keywords" content="zxnas,品味,Python,Django,HTML,JS,教程">`
   - 改为：`<meta name="keywords" content="你的名字,品味,Python,Django,HTML,JS,教程">`
-- **第 152 行**：`<meta name="description" content="zxnas的个人主页">`
+- **第 85 行**：`<meta name="description" content="zxnas的个人主页">`
   - 改为：`<meta name="description" content="你的名字的个人主页">`
-- **第 176 行**：`<span class="yusi-bloger">zxnas的个人博客</span>`
+- **第 105 行**：`<span class="yusi-bloger">zxnas的个人博客</span>`
   - 改为：`<span class="yusi-bloger">你的名字的个人博客</span>`
-- **第 285 行**：`<a href="/" title="品味">zxnas</a> 版权所有 © 2018丨2026改版基于`
-  - 改为：`<a href="/" title="品味">你的名字</a> 版权所有 © 2018丨2026改版基于`
+- **第 214 行**：`<a href="/" title="品味">zxnas</a> 版权所有 © 2018丨2026改版，使用iFlow完成丨`
+  - 改为：`<a href="/" title="品味">你的名字</a> 版权所有 © 2018丨2026改版，使用iFlow完成丨`
 
 #### `templates/article.html`
 - **第 49 行**：`<a href="/" class="muted">zxnas</a> &raquo;`
@@ -136,6 +136,7 @@ find /home/qdc/Documents/pyblog -type f \( -name "*.py" -o -name "*.html" -o -na
   ! -path "*/migrations/*" \
   ! -path "*/__pycache__/*" \
   ! -path "*/venv/*" \
+  ! -path "*/.git/*" \
   -exec sed -i 's/zxnas/你的名字/g' {} \;
 
 # 只替换域名相关的（如果需要）
@@ -143,6 +144,7 @@ find /home/qdc/Documents/pyblog -type f \( -name "*.py" -o -name "*.html" -o -na
   ! -path "*/migrations/*" \
   ! -path "*/__pycache__/*" \
   ! -path "*/venv/*" \
+  ! -path "*/.git/*" \
   -exec sed -i 's/www\.zxnas\.com/你的域名/g' {} \;
 ```
 

@@ -126,13 +126,14 @@ class Article(models.Model):
     keywords = models.ManyToManyField(
         Keyword, verbose_name='文章关键词',
         help_text='文章关键词，用来作为SEO中keywords，最好使用长尾词，3-4个足够')
+    is_pinned = models.BooleanField('是否置顶', default=False, help_text='置顶的文章会在首页和分类页优先显示')
 
     class Meta:
         verbose_name = '文章'
         verbose_name_plural = verbose_name
-        ordering = ['-create_date']
+        ordering = ['-update_date']
         indexes = [
-            models.Index(fields=['-create_date']),
+            models.Index(fields=['-update_date']),
             models.Index(fields=['slug']),
             models.Index(fields=['category']),
             models.Index(fields=['views']),

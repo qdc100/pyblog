@@ -125,3 +125,48 @@ textarea#id_body {
     padding: 8px;
     border-radius: 4px;
 }
+
+/* 修改 filter_horizontal 选择器样式 - 分号分隔显示 */
+.selector-available ul, .selector-chosen ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+}
+
+.selector-available li, .selector-chosen li {
+    display: inline-block;
+    margin: 0;
+    padding: 2px 6px;
+    background: #f8f8f8;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.selector-available li:hover, .selector-chosen li:hover {
+    background: #e6f7ff;
+    border-color: #1890ff;
+}
+
+/* 列表项之间用分号分隔显示 */
+.selector-chosen ul {
+    counter-reset: tag-counter;
+}
+
+.selector-chosen li:not(:last-child)::after {
+    content: ";";
+    margin-left: 4px;
+    color: #999;
+}
+
+/* 隐藏复选框样式 */
+.selector input[type="checkbox"] {
+    display: none;
+}
+
+/* 选中项样式 */
+.selector-chosen li.selected {
+    background: #e6f7ff;
+    border-color: #1890ff;
+}

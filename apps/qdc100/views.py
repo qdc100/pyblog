@@ -52,15 +52,18 @@ class IndexView(generic.ListView):
         self.big_slug = self.kwargs.get('bigslug', '')
 
         # 文章分类
-        slug = self.kwargs.get('slug', '')
+        slug = self.kwargs.get('slug', None)
 
-        if self.big_slug:
+        if slug is not None and slug != '':
+            # 如果指定了分类 slug，优先使用分类的筛选
+            slu = get_object_or_404(Category, slug=slug)
+            # 更新 big_slug 为分类所属的大分类，确保一致性
+            self.big_slug = slu.bigcategory.slug
+            queryset = queryset.filter(category=slu)
+        elif self.big_slug:
+            # 如果只有大分类，按大分类筛选
             big = get_object_or_404(BigCategory, slug=self.big_slug)
             queryset = queryset.filter(category__bigcategory=big)
-
-            if slug:
-                slu = get_object_or_404(Category, slug=slug)
-                queryset = queryset.filter(category=slu)
 
         if year and month:
             queryset = get_list_or_404(queryset, create_date__year=year, create_date__month=month)
@@ -70,6 +73,9 @@ class IndexView(generic.ListView):
             big_category = BigCategory.objects.filter(category__article__tags=tags)
             self.big_slug = big_category.first().slug  # type: ignore[assignment]
             queryset = queryset.filter(tags=tags) # type: ignore
+
+        # 置顶文章优先显示，按is_pinned降序、update_date降序排序
+        queryset = queryset.order_by('-is_pinned', '-update_date')
 
         return queryset
 
